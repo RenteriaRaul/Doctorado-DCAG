@@ -1,0 +1,38 @@
+{
+  "municipio": "Villa de Álvarez, Colima",
+  "experimental": true,
+  "referencia": "B-T2",
+  "factor_order": [
+    "pendiente",
+    "distancia_cauces",
+    "acumulacion_flujo",
+    "hand",
+    "textura_superficial",
+    "uso_suelo_vegetacion"
+  ],
+  "component_order": ["topografia", "hidrologia", "edafologia", "cobertura_terrestre"],
+  "matrices_ahp": {
+    "componentes": [
+      [1, 0.3333333333333333, 3, 3],
+      [3, 1, 5, 5],
+      [0.3333333333333333, 0.2, 1, 1],
+      [0.3333333333333333, 0.2, 1, 1]
+    ],
+    "hidrologia": [
+      [1, 1, 0.3333333333333333],
+      [1, 1, 0.3333333333333333],
+      [3, 3, 1]
+    ]
+  },
+  "ahp_random_index": {"3": 0.58, "4": 0.90},
+  "ahp_max_consistency_ratio": 0.10,
+  "hibridos": {"H1": 0.25, "H2": 0.50, "H3": 0.75},
+  "classification": {
+    "codes": [1, 2, 3, 4, 5],
+    "labels": ["Muy baja", "Baja", "Media", "Alta", "Muy alta"],
+    "intervals": [[0.0, 0.2], [0.2, 0.4], [0.4, 0.6], [0.6, 0.8], [0.8, 1.0]],
+    "upper_bound_last_inclusive": true
+  },
+  "comparison": {"difference_threshold": 0.10, "spatial_cells_independent_significance_tests": false},
+  "nodata": {"continuous": -9999.0, "classes": 0, "consensus": 255}
+}
