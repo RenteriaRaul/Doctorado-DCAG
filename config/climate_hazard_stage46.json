@@ -1,0 +1,80 @@
+{
+  "project": "Doctorado-DCAG",
+  "case_study": "Villa de Álvarez, Colima",
+  "stage": "4.6",
+  "status": "closed_for_review",
+  "scenario_policy": {
+    "ssp_scenarios_retained": [
+      "SSP119",
+      "SSP126",
+      "SSP245",
+      "SSP370",
+      "SSP434",
+      "SSP460",
+      "SSP585"
+    ],
+    "discovery": "dynamic_from_catalog_and_filename_metadata; future scenarios are not rejected by a fixed allowlist",
+    "era5": "independent historical reanalysis reference; never pooled with SSP"
+  },
+  "spatial_method": {
+    "interpolation": "IDW",
+    "power": 2,
+    "municipal_coverage_percent": 100,
+    "convex_hull_extrapolation_percent_of_municipality": 27.59
+  },
+  "gev": {
+    "decision": "retain_original_adjustments",
+    "six_flagged_adjustments": "experimental_high_statistical_uncertainty",
+    "gumbel": "sensitivity_analysis_only",
+    "confidence_intervals_for_flagged_adjustments": "unavailable",
+    "supplemental_reproduction": "The six R0 return-level sets were reproduced from their daily series with the repository multi-start MLE; the source R0 parameter records remain unavailable."
+  },
+  "precipitation_normalization": {
+    "primary": {
+      "type": "linear_clipped",
+      "formula": "clip((P_mm_day - 50) / (367.0748596191406 - 50), 0, 1)",
+      "threshold_mm_day": 50,
+      "upper_reference_mm_day": 367.0748596191406,
+      "limitation": "saturates at one at and above the upper reference"
+    },
+    "complementary": {
+      "type": "asymptotic",
+      "formula": "x / (x + k), x=max(P_mm_day-50,0)",
+      "k_mm": 317.0748596191406
+    }
+  },
+  "spatial_confidence": {
+    "primary_ssp_indicator": "ICE_C_local_global",
+    "formula": "((Cd + Cg) / 2) * ((Ce + Cm) / 2)",
+    "ICE_A": "sensitivity_analysis",
+    "ICE_B": "sensitivity_analysis",
+    "independent_of_IPH": true,
+    "probability_of_accuracy": false,
+    "calibrated": false
+  },
+  "limitations": [
+    "Nine SSP coordinates are common across the retained scenarios.",
+    "Geometric extrapolation occupies 27.59% of the municipality.",
+    "Climate coverage of the regional D8 contributing domain is limited.",
+    "Climate model and ensemble member are unidentified.",
+    "Six GEV adjustments have high statistical sensitivity.",
+    "Confidence intervals are unavailable for those six adjustments.",
+    "The primary linear normalization saturates.",
+    "Two ERA5 coordinates were excluded without a recovered justification: 18.6885,-104.0625 and 19.2506,-104.6250.",
+    "ICE_C is experimental and is not calibrated as probability of accuracy.",
+    "The 15 m territorial grid is not the effective native climate resolution."
+  ],
+  "existing_products": {
+    "stage_4_6_all_scenarios": "C:\\Doctorado-DCAG\\resultados\\territorial\\climate_hazard_scenarios\\villa_de_alvarez\\run_20261129T152609Z_R2_all_scenarios",
+    "stage_4_6_confidence": "C:\\Doctorado-DCAG\\resultados\\territorial\\climate_hazard_scenarios\\villa_de_alvarez\\run_20261129T164200Z_R2_confidence",
+    "stage_4_6_1_review": "C:\\Doctorado-DCAG\\resultados\\territorial\\climate_hazard_scenarios\\villa_de_alvarez\\run_20261129T174500Z_stage461",
+    "stage_4_6_1_complement": "C:\\Doctorado-DCAG\\resultados\\territorial\\climate_hazard_scenarios\\villa_de_alvarez\\run_20261129T_complemento_461",
+    "stage_4_5_reference": "C:\\Doctorado-DCAG\\resultados\\territorial\\precipitation_hazard\\villa_de_alvarez\\run_20261129T003000Z_resume"
+  },
+  "execution": {
+    "stage_4_6": "python scripts/run_stage46_spatial_confidence.py",
+    "stage_4_6_1": "python scripts/run_stage461_sensitivity.py",
+    "output_policy": "each invocation uses a unique timestamped run directory and refuses to overwrite an existing directory",
+    "no_modeling_stage_4_7_started": true
+  }
+}
