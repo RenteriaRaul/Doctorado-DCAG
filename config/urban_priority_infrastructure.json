@@ -1,0 +1,16 @@
+{
+  "stage": "4.8.3.3",
+  "municipality": "Villa de Álvarez, Colima",
+  "urban_locality_key": "060100001",
+  "crs": "EPSG:6368",
+  "source_stage_4832_run": "run_20261130T195428Z_urban4832",
+  "priority_mask": "existing M08, future 2051–2080, T100, threshold >=4/7",
+  "sector_connectivity": 8,
+  "priority_cell_inclusion": "existing M08 value 1 inside urban locality; NoData remains masked",
+  "polygon_raster_inclusion": "pixel center inside feature, all_touched=false",
+  "line_raster_inclusion": "all_touched=true for indicator sampling",
+  "line_duplicate_key": "CVEGEO for segment deduplication; CVEVIAL for street aggregation",
+  "candidate_point_deduplication_tolerance_m": 15,
+  "candidate_stream_proximity": "nearest point for each sector; report distance without a cutoff",
+  "do_not_infer": ["bridges", "culverts", "historical flooding", "damage", "population affected", "colonias"]
+}
