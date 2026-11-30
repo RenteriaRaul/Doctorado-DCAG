@@ -1,0 +1,19 @@
+{
+  "edition": "Marco Geoestadístico INEGI 2025",
+  "municipality_key": {"CVE_ENT": "06", "CVE_MUN": "010"},
+  "urban_locality_key": "060100001",
+  "target_crs": "EPSG:6368",
+  "reference_grid": {"crs": "EPSG:6368", "resolution_m": 15, "width": 2674, "height": 1552},
+  "urban_raster_inclusion": "pixel center inside official urban locality polygon; all_touched=false",
+  "priority_connectivity": 8,
+  "priority_thresholds": [4, 5, 6, 7],
+  "scenarios_detected_from_catalog": true,
+  "periods_years": [2, 5, 10, 25, 50, 100],
+  "future_window": "2051–2080",
+  "notes": [
+    "The official urban locality polygon is a geo-statistical boundary, not an observed built-up footprint.",
+    "AGEB/manzana boundaries are not official colonias.",
+    "NoData remains distinct from valid cells with no priority concurrence.",
+    "No susceptibility, hazard, GEV, interpolation or priority model is recalculated."
+  ]
+}
