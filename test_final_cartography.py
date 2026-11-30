@@ -173,6 +173,17 @@ class FinalCartographyTests(unittest.TestCase):
         self.assertIn("Sin datos (interior)", labels)
         self.assertIn("Exterior municipal", labels)
 
+    def test_categorical_legend_can_use_compact_multiple_columns(self):
+        cats = {i: {"label": f"Categoría {i}", "color": matplotlib.colormaps["tab20"](i-1)}
+                for i in range(1, 13)}
+        path = self._raster("many_classes.tif", np.array([[i for i in range(1, 7)],
+                                                           [i for i in range(7, 13)]], dtype="int16"),
+                            Affine(30, 0, 0, 0, -50, 100))
+        fig, _ = plot_single(path, self.boundary, title="Categorías", variable="Suelo",
+            units="categoría", source="synthetic", kind="categorical", categories=cats,
+            figsize=(16, 9), legend_columns=2, legend_fontsize=6)
+        self.assertEqual(fig.axes[0].get_legend()._ncols, 2)
+
     def test_return_period_band_selected_from_descriptions_and_manifest(self):
         path = self.root / "periods.tif"
         with rasterio.open(path, "w", driver="GTiff", width=2, height=2, count=6,

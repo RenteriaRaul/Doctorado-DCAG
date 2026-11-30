@@ -269,10 +269,12 @@ def _draw_raster(ax, raster: dict, boundary, *, kind="continuous", cmap="viridis
 
 
 def add_raster_legend(fig, ax, image, *, label="Valor", categorical_handles=None,
-                      orientation="vertical", fraction=.045, pad=.04):
+                      orientation="vertical", fraction=.045, pad=.04,
+                      legend_columns=1, legend_fontsize=8):
     if categorical_handles is not None:
         ax.legend(handles=categorical_handles, loc="lower left", bbox_to_anchor=(1.01, 0),
-                  borderaxespad=0, frameon=True, fontsize=8, title=label, title_fontsize=9)
+                  borderaxespad=0, frameon=True, fontsize=legend_fontsize, title=label,
+                  title_fontsize=9, ncol=legend_columns, columnspacing=.8, handletextpad=.35)
         return None
     return fig.colorbar(image, ax=ax, orientation=orientation, fraction=fraction, pad=pad, label=label)
 
@@ -291,7 +293,8 @@ def plot_single(raster_path, boundary, *, title, variable, units, source,
                 effective_resolution=None, kind="continuous", cmap="viridis", vmin=None,
                 vmax=None, categories=None, note=None, figsize=(9, 8), band=1,
                 nodata_color="#d9d9d9", outside_color="#f4f4f4", streams=None,
-                localities=None, urban_areas=None, visual_log=False):
+                localities=None, urban_areas=None, visual_log=False,
+                legend_columns=1, legend_fontsize=8):
     raster = read_raster(raster_path, band)
     fig, ax = plt.subplots(figsize=figsize, constrained_layout=True)
     image, handles, _ = _draw_raster(ax, raster, boundary, kind=kind, cmap=cmap, vmin=vmin,
@@ -300,7 +303,8 @@ def plot_single(raster_path, boundary, *, title, variable, units, source,
                                      urban_areas=urban_areas, visual_log=visual_log)
     ax.set_title(title, fontsize=14, fontweight="bold", pad=14)
     ax.text(.5, 1.01, f"{variable} | Unidad: {units}", transform=ax.transAxes, ha="center", va="bottom", fontsize=9)
-    add_raster_legend(fig, ax, image, label=units, categorical_handles=handles)
+    add_raster_legend(fig, ax, image, label=units, categorical_handles=handles,
+                      legend_columns=legend_columns, legend_fontsize=legend_fontsize)
     map_units = _crs_units(raster['crs'])
     map_units = "m" if map_units.lower() in {"metre", "meter", "metres", "meters"} else map_units
     foot = f"Fuente: {source}  |  CRS: {raster['crs']}  |  Resolución territorial: {abs(raster['resolution'][0]):g} × {abs(raster['resolution'][1]):g} {map_units}"
@@ -325,7 +329,8 @@ def plot_panel(items: Sequence[Mapping], boundary, *, title, kind="continuous", 
     nrows = int(math.ceil(len(items) / ncols))
     figsize = figsize or (5.3*ncols, 4.7*nrows+0.4)
     fig, axes = plt.subplots(nrows, ncols, figsize=figsize, squeeze=False, constrained_layout=False)
-    fig.subplots_adjust(left=.045, right=.91, bottom=.13, top=.87, wspace=.14, hspace=.32)
+    # Reserve separate vertical bands for map labels, shared legend and footer.
+    fig.subplots_adjust(left=.045, right=.91, bottom=.15, top=.87, wspace=.14, hspace=.32)
     ext = _extent(rasters[0], _as_gdf(boundary).to_crs(rasters[0]["crs"])) if shared_extent else None
     last_image = None; first_handles = None
     for i, (item, raster) in enumerate(zip(items, rasters)):
@@ -373,10 +378,10 @@ def plot_panel(items: Sequence[Mapping], boundary, *, title, kind="continuous", 
         fig.colorbar(last_image, cax=cax, orientation="vertical", label=common_colorbar_label)
         fig.legend(handles=[Patch(facecolor=nodata_color,edgecolor="#888",label="Sin datos (interior)"),
                             Patch(facecolor=outside_color,edgecolor="#aaa",label="Exterior municipal")],
-                   loc="lower center", ncol=2, bbox_to_anchor=(.50,.035), frameon=True, fontsize=7)
+                   loc="lower center", ncol=2, bbox_to_anchor=(.50,.045), frameon=True, fontsize=7)
     elif first_handles is not None:
         fig.legend(handles=first_handles, loc="lower center", ncol=min(5,len(first_handles)),
-                   bbox_to_anchor=(.5,-.005), frameon=True, fontsize=8)
+                   bbox_to_anchor=(.5,.045), frameon=True, fontsize=8)
     return fig, {"rasters":rasters,"limits":[vmin,vmax],"rows":nrows,"columns":ncols,
                  "panel_count":len(items), "bands":[{"path": str(item["path"]),
                      "band": raster["band"], "description": raster["description"],
