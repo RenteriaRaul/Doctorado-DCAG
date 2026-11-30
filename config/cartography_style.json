@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "export": {"formats": ["png", "pdf"], "dpi": 300, "figure_inches": {"single": [9, 7], "panel": [15, 6.5], "ssp_panel": [16, 6.5], "integrated": [13, 7]}, "background": "#ffffff"},
+  "nodata": {"color": "#d9d9d9", "exterior_color": "#f4f4f4", "label": "Sin datos (interior)", "distinct_from_zero": true, "distinct_from_exterior": true},
+  "continuous_indices": {"vmin": 0, "vmax": 1, "cmap": "YlOrRd", "label": "Índice (0–1)"},
+  "factor_palettes": {
+    "elevation": {"cmap": "terrain", "units": "m", "vmin": null, "vmax": null},
+    "slope": {"cmap": "YlOrBr", "units": "grados"},
+    "stream_distance": {"cmap": "Blues", "units": "m"},
+    "hand": {"cmap": "GnBu", "units": "m"},
+    "flow_accumulation": {"cmap": "viridis", "units": "celdas", "visual_log_allowed": true},
+    "twi": {"cmap": "magma", "units": "adimensional"},
+    "edaphology": {"cmap": "Paired", "categorical": true, "source_scale": "1:250,000"},
+    "land_cover": {"cmap": "tab20", "categorical": true, "source_scale": "1:250,000"},
+    "susceptibility": {"cmap": "YlOrRd", "units": "adimensional"},
+    "hydrometeorological_hazard": {"cmap": "YlOrRd", "units": "adimensional"},
+    "spatial_confidence": {"cmap": "viridis", "units": "experimental index"},
+    "uncertainty_sensitivity": {"cmap": "magma", "units": "adimensional"}
+  },
+  "classes": {
+    "susceptibility_0_1": {"1": {"label": "Muy baja (0–0.2)", "color": "#ffffcc"}, "2": {"label": "Baja (0.2–0.4)", "color": "#ffeda0"}, "3": {"label": "Media (0.4–0.6)", "color": "#feb24c"}, "4": {"label": "Alta (0.6–0.8)", "color": "#f03b20"}, "5": {"label": "Muy alta (0.8–1)", "color": "#bd0026"}}
+  },
+  "caveats": {
+    "hazard": "Producto experimental pendiente de validación empírica; no representa probabilidad de inundación ni riesgo integral.",
+    "climate_resolution": "La resolución territorial de salida de 15 m no equivale a la resolución climática efectiva.",
+    "categorical_scale": "La rasterización a 15 m no aumenta la precisión temática original 1:250,000.",
+    "ice": "ICE_C es un índice experimental de confianza espacial, no una probabilidad de exactitud."
+  }
+}
