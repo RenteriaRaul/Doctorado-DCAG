@@ -1,0 +1,27 @@
+{
+  "project": "Doctorado-DCAG",
+  "stage": "4.8.3",
+  "municipality": "Villa de Álvarez, Colima, México",
+  "reference_crs": "EPSG:6368",
+  "reference_resolution_m": 15,
+  "reference_shape": [1552, 2674],
+  "ssp_scenarios": "dynamic_from_stage_4_6_manifest_and_catalog",
+  "ssp_windows": ["1981–2010", "2021–2050", "2051–2080"],
+  "return_periods_years": [2, 5, 10, 25, 50, 100],
+  "hazard_source": "existing continuous IPH P1 rasters; no recalculation",
+  "class_breaks": [0.2, 0.4, 0.6, 0.8],
+  "class_labels": ["Muy baja", "Baja", "Media", "Alta", "Muy alta"],
+  "high_classes": [4, 5],
+  "persistence_thresholds_scenarios": [4, 5, 6, 7],
+  "persistence_common_validity": "all seven SSP valid at the cell",
+  "priority_definition": "IST H2-B-T2 class 4/5 AND CONAGUA IPH P1 class 4/5 for matching return period AND SSP persistence threshold; independent and intersection masks remain unweighted",
+  "urban_boundary": null,
+  "urban_boundary_status": "not_found_in_declared_local_territorial_sources; M09 deferred",
+  "interpretive_limits": [
+    "Coincidence among scenarios is not an inundation probability.",
+    "The products represent potential hazard and territorial susceptibility, not observed inundation or integral risk.",
+    "No population, damages, or vulnerability estimates without their corresponding inputs.",
+    "15 m output grid is not the effective climate resolution.",
+    "No new IST, IPH, ICE, GEV, or interpolation calculations."
+  ]
+}
